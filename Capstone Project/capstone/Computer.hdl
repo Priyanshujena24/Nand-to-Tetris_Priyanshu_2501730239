@@ -1,0 +1,15 @@
+// Computer.hdl - Complete Hack computer (Capstone, Roll No. 2501730239)
+// ROM32K + CPU + Memory.  reset=1 restarts the program; reset=0 runs it.
+
+CHIP Computer {
+
+    IN reset;
+
+    PARTS:
+    ROM32K(address=pc, out=instruction);
+
+    CPU(inM=memOut, instruction=instruction, reset=reset,
+        outM=outM, writeM=writeM, addressM=addressM, pc=pc);
+
+    Memory(in=outM, load=writeM, address=addressM, out=memOut);
+}
